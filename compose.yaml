@@ -1,0 +1,67 @@
+services:
+  flatnotes:
+    image: ghcr.io/appjail-makejails/flatnotes:15.1
+    restart: unless-stopped
+    ports:
+      - 8080:8080/tcp
+    volumes:
+      - /containers/flatnotes/flatnotes:/var/db/flatnotes
+    environment:
+      FLATNOTES_AUTH_TYPE: password
+      FLATNOTES_PASSWORD: ""
+      FLATNOTES_SECRET_KEY: ""
+      FLATNOTES_TOTP_KEY: ""
+      FLATNOTES_USERNAME: admin
+      PGID: "1000"
+      PUID: "1000"
+      UMASK: "0022"
+x-daemonless:
+  title: Flatnotes
+  description: Flatnotes is a self-hosted, database-less note-taking web app that utilises a flat folder of markdown files for storage.
+  category: Productivity & Docs
+  upstream_url: https://github.com/dullage/flatnotes
+  web_url: https://github.com/dullage/flatnotes
+  appjail: true
+  docs:
+    ports:
+      "8080": Web UI
+    volumes:
+      /var/db/flatnotes:
+        desc: Markdown notes and search index
+        level: primary
+    env:
+      FLATNOTES_AUTH_TYPE:
+        desc: Authentication mode
+        type: choice
+        level: primary
+        options:
+          - none
+          - read_only
+          - password
+          - totp
+      FLATNOTES_PASSWORD:
+        desc: Login password (generated if left empty)
+        type: secret
+        level: primary
+      FLATNOTES_SECRET_KEY:
+        desc: Key used to sign access tokens
+        type: secret
+        level: advanced
+        format: hex
+      FLATNOTES_TOTP_KEY:
+        desc: Base32 TOTP key, only for auth type totp
+        type: secret
+        level: advanced
+        optional: true
+      FLATNOTES_USERNAME:
+        desc: Login user
+        level: primary
+      PGID:
+        desc: Equivalent to `PUID` but for the Process Group ID.
+        level: advanced
+      PUID:
+        desc: Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
+        level: advanced
+      UMASK:
+        desc: Override default umask setting.
+        level: advanced

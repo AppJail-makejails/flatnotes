@@ -58,6 +58,11 @@ See the [Environment Variables](https://github.com/dullage/flatnotes/wiki/Enviro
 
 ### Environment (OCI image)
 
+* `FLATNOTES_AUTH_TYPE` (default: `password`): Authentication mode
+* `FLATNOTES_PASSWORD` (mandatory): Login password (generated if left empty)
+* `FLATNOTES_SECRET_KEY` (mandatory): Key used to sign access tokens
+* `FLATNOTES_TOTP_KEY` (optional): Base32 TOTP key, only for auth type totp
+* `FLATNOTES_USERNAME` (default: `admin`): Login user
 * `PGID` (default: `1000`): Equivalent to `PUID` but for the Process Group ID.
 * `PUID` (default: `1000`): Process User ID for the container's main process, allowing you to match the owner of files written to mounted host volumes to your host system's user. Writable volumes are changed based on this environment variable.
 * `UMASK` (default: `0022`): Override default umask setting.
