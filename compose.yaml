@@ -5,7 +5,7 @@ services:
     ports:
       - 8080:8080/tcp
     volumes:
-      - /containers/flatnotes/flatnotes:/var/db/flatnotes
+      - /containers/flatnotes/var_db_flatnotes:/var/db/flatnotes
     environment:
       FLATNOTES_AUTH_TYPE: password
       FLATNOTES_PASSWORD: ""
