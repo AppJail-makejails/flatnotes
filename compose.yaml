@@ -40,7 +40,7 @@ x-daemonless:
           - password
           - totp
       FLATNOTES_PASSWORD:
-        desc: Login password (generated if left empty)
+        desc: Login password
         type: secret
         level: primary
       FLATNOTES_SECRET_KEY:

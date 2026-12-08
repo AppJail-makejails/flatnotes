@@ -59,7 +59,7 @@ See the [Environment Variables](https://github.com/dullage/flatnotes/wiki/Enviro
 ### Environment (OCI image)
 
 * `FLATNOTES_AUTH_TYPE` (default: `password`): Authentication mode
-* `FLATNOTES_PASSWORD` (mandatory): Login password (generated if left empty)
+* `FLATNOTES_PASSWORD` (mandatory): Login password
 * `FLATNOTES_SECRET_KEY` (mandatory): Key used to sign access tokens
 * `FLATNOTES_TOTP_KEY` (optional): Base32 TOTP key, only for auth type totp
 * `FLATNOTES_USERNAME` (default: `admin`): Login user
