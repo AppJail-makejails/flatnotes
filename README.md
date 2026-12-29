@@ -78,12 +78,12 @@ See the [Environment Variables](https://github.com/dullage/flatnotes/wiki/Enviro
 ```yaml
 build:
   variants:
-    - tag: 15.1
+    - tag: 15.2
       containerfile: Containerfile
       aliases: ["latest"]
       default: true
       args:
-        FREEBSD_RELEASE: "15.1"
+        FREEBSD_RELEASE: "15.2"
         PYVER: "312"
         NO_PKGCLEAN: "1"
       cache_dirs: ["pkgcache0:/var/cache/pkg"]

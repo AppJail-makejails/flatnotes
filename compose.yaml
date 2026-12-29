@@ -1,6 +1,6 @@
 services:
   flatnotes:
-    image: ghcr.io/appjail-makejails/flatnotes:15.1
+    image: ghcr.io/appjail-makejails/flatnotes:15.2
     restart: unless-stopped
     ports:
       - 8080:8080/tcp
